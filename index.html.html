@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="creative">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Michelle T. World — Marketing × AI × Soul</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,700;12..96,800&family=Lora:ital,wght@0,400;1,400;1,600&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<!-- QR Code library inline -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+[data-theme="creative"]{--bg:#FDF4E7;--bg2:#F5ECD6;--ink:#1C120A;--ink2:rgba(28,18,10,.5);--acc:#E8602C;--a2:#F5A623;--a3:#7BAF8E;--card:#fff;--cb:rgba(28,18,10,.09);--nav:rgba(253,244,231,.94);--D:'Bricolage Grotesque',sans-serif;--S:'Lora',serif;--M:'IBM Plex Mono',monospace;--R:16px;--TK:#E8602C}
+[data-theme="tech"]{--bg:#080C12;--bg2:#0D1420;--ink:#E8F0FF;--ink2:rgba(232,240,255,.45);--acc:#00D4FF;--a2:#7B5CF5;--a3:#00FF9D;--card:rgba(255,255,255,.04);--cb:rgba(0,212,255,.15);--nav:rgba(8,12,18,.94);--D:'IBM Plex Mono',monospace;--S:'IBM Plex Mono',monospace;--M:'IBM Plex Mono',monospace;--R:5px;--TK:#0D1420}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--M);overflow-x:hidden;cursor:none;transition:background .8s,color .8s}
+.cur{position:fixed;width:12px;height:12px;border-radius:50%;background:var(--acc);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:background .3s,width .12s,height .12s}
+.cur-r{position:fixed;width:32px;height:32px;border:1.5px solid var(--acc);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .06s,top .06s}
+.rpl{position:fixed;border-radius:50%;width:0;height:0;pointer-events:none;z-index:9990;transform:translate(-50%,-50%);transition:none}
+.rpl.go{transition:width .8s cubic-bezier(.4,0,.2,1),height .8s cubic-bezier(.4,0,.2,1),opacity .8s}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:.9rem 2.5rem;background:var(--nav);backdrop-filter:blur(16px);border-bottom:1px solid var(--cb);transition:all .8s}
+.nlo{font-family:var(--D);font-size:.9rem;font-weight:800;color:var(--acc);letter-spacing:-.02em;transition:all .5s}
+[data-theme="tech"] .nlo{letter-spacing:.04em;font-size:.78rem}
+.nlinks{display:flex;gap:1.4rem;list-style:none}
+.nlinks a{text-decoration:none;color:var(--ink);font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s}
+.nlinks a:hover{color:var(--acc)}
+.tsw{display:flex;align-items:center;gap:.45rem;padding:.25rem .6rem;border:1.5px solid var(--cb);border-radius:100px;cursor:none;transition:all .4s}
+.swl{font-size:.52rem;letter-spacing:.1em;text-transform:uppercase;transition:opacity .4s,color .4s}
+.swl.cr{opacity:1;color:var(--acc)}.swl.tc{opacity:.3;color:var(--acc)}
+[data-theme="tech"] .swl.cr{opacity:.3}[data-theme="tech"] .swl.tc{opacity:1}
+.swtr{width:28px;height:14px;background:var(--cb);border-radius:100px;position:relative;transition:background .4s}
+[data-theme="tech"] .swtr{background:var(--a2)}
+.swth{position:absolute;width:9px;height:9px;background:var(--acc);border-radius:50%;top:2.5px;left:2.5px;transition:transform .3s cubic-bezier(.4,0,.2,1),background .4s}
+[data-theme="tech"] .swth{transform:translateX(14px);background:var(--ink)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr;align-items:center;padding:8rem 2.5rem 4rem;position:relative;overflow:hidden;gap:2.5rem}
+.hblob{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;transition:opacity .8s}
+[data-theme="tech"] .hblob{opacity:0!important}
+.b1{width:480px;height:480px;background:var(--a2);opacity:.16;top:-80px;right:-50px}
+.b2{width:320px;height:320px;background:var(--acc);opacity:.11;bottom:-20px;left:6%}
+.tgrid{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .8s;background-image:linear-gradient(rgba(0,212,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,.05) 1px,transparent 1px);background-size:44px 44px}
+[data-theme="tech"] .tgrid{opacity:1}
+.scan{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:0;pointer-events:none;animation:scan 4s linear infinite}
+[data-theme="tech"] .scan{opacity:.2}
+@keyframes scan{from{top:0}to{top:100%}}
+.hl{position:relative;z-index:2}
+.eyb{display:inline-flex;align-items:center;gap:.4rem;font-size:.57rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:1.2rem;opacity:0;animation:fU .6s .1s ease forwards}
+.eyd{width:5px;height:5px;border-radius:50%;background:var(--a3)}
+.hn{font-family:var(--D);font-size:clamp(2.6rem,5.5vw,5rem);font-weight:800;line-height:.92;letter-spacing:-.04em;margin-bottom:.9rem;opacity:0;animation:fU .7s .15s ease forwards;transition:all .5s}
+[data-theme="tech"] .hn{letter-spacing:.01em;line-height:1.05;font-size:clamp(1.8rem,3.8vw,3.2rem)}
+.nit{color:var(--acc);font-style:italic;font-family:var(--S);transition:all .5s}
+[data-theme="tech"] .nit{font-style:normal;font-family:var(--M);color:var(--a3)}
+.nw{display:block;-webkit-text-stroke:1.5px var(--acc);color:transparent;transition:all .5s}
+.hsub{font-size:.8rem;line-height:1.8;color:var(--ink2);max-width:400px;margin-bottom:2rem;opacity:0;animation:fU .7s .25s ease forwards}
+[data-theme="tech"] .hsub{font-size:.72rem;line-height:1.95}
+.hctas{display:flex;gap:.75rem;flex-wrap:wrap;opacity:0;animation:fU .7s .35s ease forwards}
+.btn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.5rem;border-radius:100px;font-family:var(--M);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .22s,border-radius .6s;border:1.5px solid transparent}
+[data-theme="tech"] .btn{border-radius:4px}
+.btnp{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btnp:hover{filter:brightness(1.1);transform:translateY(-2px)}
+[data-theme="tech"] .btnp{color:var(--bg)}
+.btng{border-color:var(--cb);color:var(--ink)}
+.btng:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.hr{position:relative;z-index:2;min-height:340px}
+.crvs,.tcvs{transition:opacity .6s,transform .6s}
+[data-theme="tech"] .crvs{opacity:0;transform:scale(.95);pointer-events:none;position:absolute}
+.tcvs{opacity:0;transform:scale(.95);pointer-events:none;position:absolute;top:0;left:0;right:0;transition:opacity .6s .25s,transform .6s .25s}
+[data-theme="tech"] .tcvs{opacity:1;transform:none;pointer-events:auto;position:relative}
+.cstack{position:relative;width:280px;height:330px;margin:0 auto}
+.scard{position:absolute;border-radius:14px;border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(10px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.scm{background:#fff;width:238px;height:288px;top:22px;left:18px;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;animation:fA 4.5s ease-in-out infinite}
+.sca{background:var(--a2);width:135px;height:86px;top:0;right:0;padding:.9rem;animation:fB 5s .6s ease-in-out infinite}
+.scb{background:var(--ink);color:#fff;width:120px;height:64px;bottom:0;left:0;padding:.8rem;display:flex;flex-direction:column;justify-content:center;animation:fC 4s 1s ease-in-out infinite}
+@keyframes fA{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(0)}}
+@keyframes fB{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+@keyframes fC{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(.5deg)}}
+.sclbl{font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;opacity:.4;margin-bottom:.2rem}
+.scvl{font-family:'Bricolage Grotesque',sans-serif;font-size:1rem;font-weight:800;line-height:1.1}
+.sdots{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.6rem}
+.sd{font-size:.5rem;padding:.14rem .46rem;border-radius:100px;border:1.5px solid var(--cb);text-transform:uppercase;letter-spacing:.06em;background:var(--bg)}
+.sd.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.mcbar{display:flex;gap:3px;align-items:flex-end;height:36px;margin-top:.6rem}
+.mcb{flex:1;border-radius:2px;background:linear-gradient(180deg,var(--a2),var(--acc));transition:height 1s ease}
+.term{background:rgba(13,20,32,.97);border:1px solid var(--acc);border-radius:8px;overflow:hidden;max-width:380px;margin:0 auto;box-shadow:0 0 28px rgba(0,212,255,.1);font-family:var(--M);font-size:.63rem}
+.tbar{background:rgba(0,212,255,.07);border-bottom:1px solid rgba(0,212,255,.1);padding:.45rem .85rem;display:flex;align-items:center;gap:.35rem}
+.tbd{width:6px;height:6px;border-radius:50%}
+.tbd.r{background:#FF5F56}.tbd.y{background:#FFBD2E}.tbd.g{background:#27C93F}
+.tti{font-size:.5rem;color:rgba(0,212,255,.38);margin-left:.3rem;letter-spacing:.1em}
+.tbd2{padding:.9rem 1.1rem;line-height:2}
+.tc{color:rgba(0,212,255,.3)}.tk{color:#7B5CF5}.ts{color:#00FF9D}.tn{color:#F5A623}.tw{color:var(--acc)}
+.tblink{animation:blink 1s step-end infinite;border-right:1px solid var(--acc);padding-right:2px}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.ticker{overflow:hidden;background:var(--TK);padding:.65rem 0;border-top:1px solid var(--cb);border-bottom:1px solid var(--cb);transition:background .8s}
+.ticki{display:flex;animation:tick 28s linear infinite;white-space:nowrap}
+.tickt{display:inline-flex;align-items:center;gap:.8rem;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;padding:0 1.6rem;color:#fff}
+[data-theme="tech"] .tickt{color:var(--acc)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{padding:5rem 2.5rem;transition:background .8s}
+.sl{font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink2);margin-bottom:.55rem}
+[data-theme="tech"] .sl::before{content:'// '}
+.st{font-family:var(--D);font-size:clamp(1.65rem,2.8vw,2.5rem);font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:2.5rem;transition:all .5s}
+[data-theme="tech"] .st{letter-spacing:.01em}
+.st em{font-family:var(--S);font-style:italic;font-weight:400;color:var(--acc);transition:all .5s}
+[data-theme="tech"] .st em{font-style:normal;font-family:var(--M);color:var(--a3)}
+.about{background:var(--ink);color:var(--bg);transition:all .8s}
+.about .sl{color:rgba(253,244,231,.3)}
+.about .st em{color:var(--a2)}
+[data-theme="tech"] .about .st em{color:var(--a3)}
+.ag{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.acp p{font-size:.78rem;line-height:1.88;opacity:.7;margin-bottom:.9rem}
+.sr{display:flex;gap:1.4rem;margin-top:1.4rem;flex-wrap:wrap}
+.sn{font-family:var(--D);font-size:1.8rem;font-weight:800;color:var(--a2);line-height:1;transition:all .5s}
+[data-theme="tech"] .sn{color:var(--acc);font-size:1.5rem}
+.sl2{font-size:.54rem;letter-spacing:.1em;text-transform:uppercase;opacity:.38;margin-top:.18rem}
+.tg2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.tc2{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:var(--R);padding:1.1rem;transition:all .3s}
+[data-theme="tech"] .tc2{border-color:rgba(0,212,255,.1)}
+.tc2:hover{background:rgba(255,255,255,.08)}
+.ti2{font-size:1.3rem;margin-bottom:.35rem}
+.tn2{font-family:var(--D);font-size:.78rem;font-weight:700;margin-bottom:.18rem;transition:font-family .5s}
+.td2{font-size:.6rem;opacity:.44;line-height:1.58}
+.charts-s{background:var(--bg2);transition:background .8s}
+.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.cc{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.3rem;transition:all .5s}
+.cc:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,0,0,.1)}
+.cc.w2{grid-column:span 2}
+.cclb{font-size:.52rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2);margin-bottom:.22rem}
+.ccti{font-family:var(--D);font-size:.9rem;font-weight:700;margin-bottom:.08rem;transition:font-family .5s}
+.ccsu{font-size:.58rem;opacity:.44;margin-bottom:.85rem}
+.chw{position:relative;height:150px}
+.chw.tall{height:190px}
+.sbl{display:flex;flex-direction:column;gap:.5rem;margin-top:.4rem}
+.sbi{display:flex;align-items:center;gap:.6rem}
+.sbn{font-size:.58rem;width:85px;flex-shrink:0;opacity:.62}
+.sbtr{flex:1;height:5px;background:var(--cb);border-radius:100px;overflow:hidden}
+.sbfi{height:100%;border-radius:100px;background:linear-gradient(90deg,var(--a2),var(--acc));transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.sbpc{font-size:.56rem;opacity:.48;min-width:26px;text-align:right}
+.impr{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.2rem}
+.impc{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.1rem .9rem;text-align:center;transition:all .4s}
+.impc:hover{transform:scale(1.04)}
+.impn{font-family:var(--D);font-size:1.7rem;font-weight:800;color:var(--acc);line-height:1;margin-bottom:.2rem;transition:all .5s}
+.impl{font-size:.54rem;opacity:.44;text-transform:uppercase;letter-spacing:.1em;line-height:1.4}
+
+/* PROJECTS — ALL 7 REAL REPOS */
+.prjg{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.pcard{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.5rem;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;transition:all .5s}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.1)}
+.pcard.feat{grid-column:1/-1;background:var(--ink);color:var(--bg);flex-direction:row;gap:1.8rem;align-items:flex-start}
+[data-theme="tech"] .pcard.feat{background:rgba(0,212,255,.04);color:var(--ink);border-color:var(--acc)}
+.pt{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:.75rem}
+.ptg{font-size:.5rem;padding:.14rem .48rem;border-radius:100px;background:var(--bg2);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--cb);transition:all .5s}
+.pcard.feat .ptg{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.12)}
+[data-theme="tech"] .pcard.feat .ptg{border-radius:2px;background:rgba(0,212,255,.1);border-color:rgba(0,212,255,.2)}
+.pti{font-family:var(--D);font-size:1rem;font-weight:700;margin-bottom:.38rem;letter-spacing:-.02em;transition:font-family .5s}
+.pde{font-size:.67rem;line-height:1.7;opacity:.58;margin-bottom:1rem;flex:1}
+.pfi{background:var(--bg2);border-radius:7px;padding:.7rem .85rem;font-size:.6rem;opacity:.68;line-height:1.6;border-left:3px solid var(--acc);margin-bottom:.85rem;transition:background .4s}
+[data-theme="tech"] .pfi{background:rgba(0,212,255,.05);border-color:var(--a3)}
+.pmc{height:70px;margin-bottom:.75rem}
+.plk{font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);text-decoration:none;display:inline-flex;align-items:center;gap:.3rem;transition:gap .2s;cursor:none}
+.plk:hover{gap:.55rem}
+.pcard.feat .plk{color:var(--a2)}
+[data-theme="tech"] .pcard.feat .plk{color:var(--a3)}
+.ptl{font-size:.6rem;opacity:.5;display:flex;flex-direction:column;gap:.4rem;min-width:110px;flex-shrink:0}
+[data-theme="tech"] .ptl{color:var(--a3);opacity:.8}
+.ind-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;margin-top:1rem}
+.ind-pill{display:flex;align-items:center;gap:.5rem;padding:.55rem .85rem;background:var(--card);border:1px solid var(--cb);border-radius:var(--R);text-decoration:none;color:var(--ink);font-size:.65rem;cursor:none;transition:all .22s}
+.ind-pill:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+.ind-icon{font-size:1.1rem}
+.ghbox{background:var(--ink);color:var(--bg);border-radius:var(--R);padding:1.7rem;display:flex;align-items:center;justify-content:space-between;gap:2rem;margin-top:1rem;transition:all .5s}
+[data-theme="tech"] .ghbox{background:rgba(0,212,255,.05);color:var(--ink);border:1px solid var(--acc)}
+.ghti{font-family:var(--D);font-size:1.1rem;font-weight:800;margin-bottom:.3rem;transition:font-family .5s}
+.ghsu{font-size:.67rem;opacity:.55;line-height:1.55;max-width:380px}
+.ghst{display:flex;gap:1.2rem;margin-top:.8rem}
+.ghsn{font-family:var(--D);font-size:1.2rem;font-weight:800;color:var(--a2);line-height:1}
+[data-theme="tech"] .ghsn{color:var(--acc)}
+.ghsl{font-size:.52rem;opacity:.4;text-transform:uppercase;letter-spacing:.1em}
+.ghbtn{display:inline-flex;align-items:center;gap:.4rem;padding:.72rem 1.4rem;border-radius:100px;background:var(--a2);color:var(--ink);font-family:var(--M);font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:none;transition:all .22s,border-radius .6s;flex-shrink:0}
+[data-theme="tech"] .ghbtn{border-radius:4px;background:var(--acc);color:var(--bg)}
+.ghbtn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.repo-pills{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.8rem}
+.rp{display:inline-flex;align-items:center;gap:.3rem;padding:.26rem .7rem;border-radius:100px;border:1.5px solid rgba(255,255,255,.12);font-size:.55rem;text-decoration:none;color:var(--bg);letter-spacing:.06em;text-transform:uppercase;cursor:none;transition:all .18s}
+[data-theme="tech"] .rp{color:var(--acc);border-color:rgba(0,212,255,.18)}
+.rp:hover{background:rgba(255,255,255,.1)}
+.exps{background:var(--bg2);transition:background .8s}
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1.5px;background:var(--cb);transition:all .4s}
+[data-theme="tech"] .tl::before{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.ei{position:relative;padding:0 0 1.8rem 2rem}
+.ei::before{content:'';position:absolute;left:-4px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--acc);border:2px solid var(--bg2);transition:all .4s}
+.eh{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.26rem;flex-wrap:wrap;gap:.3rem}
+.er{font-family:var(--D);font-size:.86rem;font-weight:700;transition:font-family .5s}
+.ed{font-size:.55rem;letter-spacing:.1em;color:var(--ink2);text-transform:uppercase}
+.ec{font-size:.67rem;color:var(--acc);margin-bottom:.55rem;font-weight:600}
+.eb{list-style:none}
+.eb li{font-size:.67rem;line-height:1.7;opacity:.58;margin-bottom:.28rem;padding-left:.9rem;position:relative}
+.eb li::before{content:'→';position:absolute;left:0;color:var(--acc);opacity:.6}
+.etg{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.55rem}
+.et{font-size:.5rem;padding:.14rem .46rem;border-radius:100px;background:var(--bg2);letter-spacing:.07em;text-transform:uppercase;border:1px solid var(--cb);transition:all .5s}
+[data-theme="tech"] .et{border-radius:2px;border-color:rgba(0,212,255,.18)}
+.edur{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:0}
+.educ{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.2rem;transition:all .5s}
+.edusc{font-family:var(--D);font-size:.85rem;font-weight:700;margin-bottom:.2rem}
+.edudg{font-size:.65rem;color:var(--acc);margin-bottom:.26rem;font-weight:600}
+.edufo{font-size:.58rem;opacity:.45;line-height:1.5}
+.pawsec{background:linear-gradient(135deg,#FDF0DC,#FCE8D6);position:relative;overflow:hidden;transition:background .8s}
+[data-theme="tech"] .pawsec{background:var(--bg2)}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.pc p{font-size:.76rem;line-height:1.88;opacity:.66;margin-bottom:.8rem}
+.cwrap{overflow:hidden;border-radius:var(--R)}
+.ctrack{display:flex;transition:transform .6s cubic-bezier(.4,0,.2,1)}
+.csl{min-width:100%;border-radius:var(--R);overflow:hidden;background:var(--card);border:1px solid var(--cb)}
+.ppimg{width:100%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:3.2rem;position:relative}
+.ppov{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(28,18,10,.5));display:flex;align-items:flex-end;padding:1rem}
+.ppcap{color:#fff;font-size:.68rem;line-height:1.5;font-weight:500}
+.ppbd{padding:.9rem 1rem}
+.pptg{font-size:.5rem;letter-spacing:.12em;text-transform:uppercase;color:var(--a2);margin-bottom:.26rem}
+.ppti{font-family:var(--D);font-size:.86rem;font-weight:700;margin-bottom:.32rem}
+.ppde{font-size:.63rem;opacity:.55;line-height:1.55}
+.cdots{display:flex;gap:.38rem;justify-content:center;margin-top:.8rem}
+.cdot{width:6px;height:6px;border-radius:50%;background:var(--cb);cursor:none;transition:all .28s}
+.cdot.on{background:var(--acc);width:16px;border-radius:100px}
+.cnav{display:flex;gap:.4rem;margin-top:.6rem;justify-content:center}
+.cnbtn{background:var(--card);border:1px solid var(--cb);border-radius:100px;padding:.38rem .8rem;font-size:.6rem;cursor:none;color:var(--ink);font-family:var(--M);letter-spacing:.07em;transition:all .18s}
+.cnbtn:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+.gamesec{background:var(--ink);color:var(--bg);transition:all .8s}
+[data-theme="tech"] .gamesec{background:var(--bg2);color:var(--ink)}
+.gamesec .sl{color:rgba(253,244,231,.3)}
+[data-theme="tech"] .gamesec .sl{color:var(--ink2)}
+.gamesec .st em{color:var(--a2)}
+[data-theme="tech"] .gamesec .st em{color:var(--a3)}
+.qw{max-width:600px;margin:0 auto;text-align:center}
+.qi{font-size:.73rem;opacity:.54;margin-bottom:1.7rem;line-height:1.7}
+.qdots{display:flex;gap:.4rem;justify-content:center;margin-bottom:1.3rem}
+.qdot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.12);transition:all .28s}
+.qdot.done{background:var(--a2)}
+[data-theme="tech"] .qdot{background:rgba(0,212,255,.18)}
+[data-theme="tech"] .qdot.done{background:var(--acc)}
+.qq{font-family:var(--S);font-style:italic;font-size:1.15rem;margin-bottom:1.5rem;line-height:1.5;min-height:60px;transition:font-family .5s}
+[data-theme="tech"] .qq{font-style:normal;font-family:var(--M);font-size:.82rem;line-height:1.85}
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.4rem}
+.qo{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.1);border-radius:10px;padding:.9rem .75rem;font-family:var(--M);font-size:.68rem;color:var(--bg);cursor:none;transition:all .18s;text-align:left;line-height:1.5}
+[data-theme="tech"] .qo{border-radius:4px;color:var(--ink);background:rgba(0,212,255,.04);border-color:rgba(0,212,255,.1)}
+.qo:hover{background:rgba(245,166,35,.14);border-color:var(--a2)}
+.qo.sel{background:var(--a2);border-color:var(--a2);color:var(--ink)}
+.qres{display:none;padding:1.7rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--R)}
+[data-theme="tech"] .qres{background:rgba(0,212,255,.04);border-color:var(--acc)}
+
+/* LEAD CAPTURE */
+.leadsec{background:var(--bg);transition:background .8s}
+.lform{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.8rem;max-width:640px}
+.lfg{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:.75rem}
+.lfr{margin-bottom:.75rem}
+.lflbl{font-size:.62rem;color:var(--ink2);margin-bottom:.3rem}
+.lfinp{width:100%;padding:7px 10px;border:1px solid var(--cb);border-radius:var(--rad,8px);font-size:.72rem;background:var(--card);color:var(--ink);font-family:var(--M)}
+.lfinp:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(232,96,44,.12)}
+select.lfinp{cursor:none}
+textarea.lfinp{resize:vertical}
+.lconf{display:none;margin-top:.75rem;padding:.55rem .8rem;background:rgba(123,175,142,.15);border-radius:8px;font-size:.72rem;color:#085041}
+
+/* CTA */
+.ctasec{background:var(--bg);transition:background .8s;padding:5rem 2.5rem}
+.ctain{max-width:860px;margin:0 auto;text-align:center}
+.ctatit{font-family:var(--D);font-size:clamp(1.6rem,2.8vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-bottom:.8rem;transition:all .5s}
+.ctasu{font-size:.78rem;opacity:.54;max-width:480px;margin:0 auto 2rem;line-height:1.8}
+.ctaopts{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-bottom:2rem}
+.cto{background:var(--card);border:2px solid var(--cb);border-radius:var(--R);padding:1.4rem 1rem;text-decoration:none;color:var(--ink);cursor:none;text-align:center;transition:all .28s;display:block}
+.cto:hover{border-color:var(--acc);transform:translateY(-5px);background:var(--acc);color:#fff}
+[data-theme="tech"] .cto:hover{color:var(--ink);background:rgba(0,212,255,.08)}
+.ctoic{font-size:1.9rem;margin-bottom:.6rem;display:block;transition:transform .28s}
+.cto:hover .ctoic{transform:scale(1.15) rotate(-5deg)}
+.ctoti{font-family:var(--D);font-size:.86rem;font-weight:700;margin-bottom:.22rem;transition:font-family .5s}
+.ctode{font-size:.6rem;opacity:.55;line-height:1.5;transition:opacity .28s}
+.cto:hover .ctode{opacity:.85}
+.vc{display:inline-flex;align-items:center;gap:.7rem;background:var(--card);border:1px solid var(--cb);border-radius:100px;padding:.5rem 1.2rem;font-size:.65rem;letter-spacing:.1em;text-transform:uppercase}
+.vcn{font-family:var(--D);font-size:1.3rem;font-weight:800;color:var(--acc);line-height:1;min-width:2ch;text-align:center;transition:transform .18s}
+.vcn.pop{animation:pop .3s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.35)}100%{transform:scale(1)}}
+
+/* QR SECTION */
+.qrsec{background:var(--bg2);transition:background .8s}
+.qrlay{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.qrleft p{font-size:.78rem;line-height:1.82;opacity:.62;margin-bottom:.9rem}
+.qrbox{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.4rem;text-align:center;max-width:260px;transition:all .5s}
+.qrbox canvas{border-radius:8px;max-width:100%;height:auto!important}
+.qrlbl{font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;opacity:.42;margin-top:.75rem}
+.qrurl{font-size:.6rem;color:var(--acc);word-break:break-all;margin-top:.28rem;opacity:.65}
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem;margin-top:1.3rem}
+.hc{background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.2rem;transition:all .5s}
+.hc:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.08)}
+.hcbdg{display:inline-block;padding:.18rem .55rem;border-radius:100px;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.55rem}
+.hcbdg.free{background:rgba(123,175,142,.18);color:#085041}
+.hcbdg.biz{background:rgba(232,96,44,.13);color:var(--acc)}
+.hcn{font-family:var(--D);font-size:.9rem;font-weight:700;margin-bottom:.28rem}
+.hcd{font-size:.63rem;opacity:.52;line-height:1.58}
+.hcstep{font-size:.6rem;opacity:.62;padding:.22rem 0;border-bottom:1px solid var(--cb)}
+.hcstep:last-child{border:none}
+.colsec{background:var(--bg2);text-align:center;transition:background .8s}
+.cold{max-width:520px;margin:0 auto 2rem;font-size:.76rem;line-height:1.82;opacity:.54}
+.clinks{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap}
+.cl{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.5rem;border-radius:100px;text-decoration:none;font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;cursor:none;transition:all .22s,border-radius .6s}
+[data-theme="tech"] .cl{border-radius:4px}
+.cl.gh{background:var(--ink);color:var(--bg)}.cl.gh:hover{background:var(--acc);transform:translateY(-2px)}
+.cl.ig{background:linear-gradient(135deg,var(--a2),var(--acc));color:#fff}.cl.ig:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,96,44,.3)}
+.cl.em{border:1.5px solid var(--cb);color:var(--ink)}.cl.em:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-2px)}
+footer{background:var(--ink);color:var(--bg);text-align:center;padding:1.4rem 2rem;font-size:.56rem;letter-spacing:.1em;opacity:.58;transition:all .8s}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rev.in{opacity:1;transform:none}
+@keyframes fU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:900px){
+  nav{padding:.9rem 1.2rem}.nlinks{display:none}
+  .hero{grid-template-columns:1fr;padding:7rem 1.2rem 3rem}.hr{display:none}
+  .ag,.pl,.qrlay{grid-template-columns:1fr;gap:2rem}
+  .cg{grid-template-columns:1fr 1fr}.cc.w2{grid-column:span 2}
+  .prjg{grid-template-columns:1fr}.pcard.feat{flex-direction:column}
+  section{padding:3.5rem 1.2rem}
+  .ctaopts,.ind-grid,.hcards{grid-template-columns:1fr}
+  .qopts,.lfg,.edur{grid-template-columns:1fr}
+  .impr{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+<div class="rpl" id="rpl"></div>
+
+<nav>
+  <div class="nlo" id="navLogo">Michelle T. World</div>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#insights">Data</a></li>
+    <li><a href="#experience">Work</a></li>
+    <li><a href="#projects">GitHub</a></li>
+    <li><a href="#paw">🐾 Paw</a></li>
+    <li><a href="#quiz">Play</a></li>
+    <li><a href="#lead">Connect</a></li>
+    <li><a href="#qr">QR</a></li>
+  </ul>
+  <div class="tsw" id="sw">
+    <span class="swl cr">✦ Creative</span>
+    <div class="swtr"><div class="swth"></div></div>
+    <span class="swl tc">Technical ◈</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hblob b1"></div><div class="hblob b2"></div>
+  <div class="tgrid"></div><div class="scan"></div>
+  <div class="hl">
+    <div class="eyb"><span class="eyd"></span>NYU Marketing Analytics × UT Austin AI/ML · Open to collabs</div>
+    <h1 class="hn">Michelle<br><span class="nit">T.</span><span class="nw">World</span></h1>
+    <p class="hsub">I speak fluent data <em style="font-style:italic">and</em> fluent human. Marketing strategist backed by ML models — brand builder powered by behavioral research.</p>
+    <div class="hctas">
+      <a href="#projects" class="btn btnp">Explore My GitHub Work →</a>
+      <a href="#quiz" class="btn btng">Find Your Collab Fit</a>
+    </div>
+  </div>
+  <div class="hr">
+    <div class="crvs">
+      <div class="cstack">
+        <div class="scard sca"><div class="sclbl">Superpower</div><div class="scvl">AI × Marketing</div></div>
+        <div class="scard scm">
+          <div><div class="sclbl">6 Industries · 7 Repos</div><div class="scvl" style="font-size:.9rem">Banking · Retail<br>Healthcare · HR</div></div>
+          <div>
+            <div class="sdots"><span class="sd hot">Python</span><span class="sd hot">ML</span><span class="sd">SQL</span><span class="sd hot">NLP</span><span class="sd">XGBoost</span><span class="sd">SAS</span></div>
+            <div class="mcbar" id="mc"></div>
+          </div>
+        </div>
+        <div class="scard scb"><div class="sclbl" style="color:rgba(253,244,231,.4);font-size:.46rem">Brand</div><div style="font-size:.68rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:700">🐾 ThePawFounder</div></div>
+      </div>
+    </div>
+    <div class="tcvs">
+      <div class="term">
+        <div class="tbar"><div class="tbd r"></div><div class="tbd y"></div><div class="tbd g"></div><span class="tti">michelle_t_world.py · 7 repos · 6 industries</span></div>
+        <div class="tbd2">
+          <div><span class="tc"># github.com/MichelleT-Portfolio</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tw">class</span> <span class="ts">MichelleTWorld</span>:</div>
+          <div>&nbsp;&nbsp;<span class="tk">industries</span> = [<span class="ts">"Banking"</span>, <span class="ts">"Retail"</span>, <span class="ts">"Healthcare"</span>]</div>
+          <div>&nbsp;&nbsp;<span class="tk">models</span> = [<span class="ts">"XGBoost"</span>, <span class="ts">"RandomForest"</span>, <span class="ts">"NLP"</span>]</div>
+          <div>&nbsp;&nbsp;<span class="tk">campaigns</span> = {<span class="ts">"budget"</span>:<span class="tn">15_000_000</span>}</div>
+          <div>&nbsp;&nbsp;<span class="tk">brand</span> = <span class="ts">"🐾 ThePawFounder"</span></div>
+          <div>&nbsp;</div>
+          <div><span class="tw">run</span>(<span class="ts">"collab"</span>) <span class="tblink">&nbsp;</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticki">
+    <span class="tickt">NYU MS Integrated Marketing ✦</span><span class="tickt">UT Austin AI & ML ✦</span><span class="tickt">$15M Campaign ✦</span><span class="tickt">87% Engagement Growth ✦</span><span class="tickt">6 Industries · 7 GitHub Repos ✦</span><span class="tickt">XGBoost · K-Means · NLP ✦</span><span class="tickt">450% Ops Efficiency ✦</span><span class="tickt">ThePawFounder 🐾 ✦</span>
+    <span class="tickt">NYU MS Integrated Marketing ✦</span><span class="tickt">UT Austin AI & ML ✦</span><span class="tickt">$15M Campaign ✦</span><span class="tickt">87% Engagement Growth ✦</span><span class="tickt">6 Industries · 7 GitHub Repos ✦</span><span class="tickt">XGBoost · K-Means · NLP ✦</span><span class="tickt">450% Ops Efficiency ✦</span><span class="tickt">ThePawFounder 🐾 ✦</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="sl">Who I Am</div>
+  <div class="st">Strategy. Data. <em>Soul.</em></div>
+  <div class="ag">
+    <div class="acp rev">
+      <p>I'm the rare hybrid: equal joy in a perfectly trained ML model and a perfectly crafted brand story. Degrees from NYU (Marketing Analytics) and UT Austin (AI & ML) — applied across 6 industries on GitHub with 7 ML project repos.</p>
+      <p>From contributing to a $15M Angry Orchard campaign to building NLP lead scoring pipelines at Meta 2Labs, I've always operated at the intersection. ThePawFounder was born from the same instinct — behavioral research dressed as brand content.</p>
+      <div class="sr">
+        <div><div class="sn" data-count="15" data-pre="$" data-suf="M">$0M</div><div class="sl2">Campaign Impact</div></div>
+        <div><div class="sn" data-count="87" data-suf="%">0%</div><div class="sl2">Engagement Growth</div></div>
+        <div><div class="sn" data-count="450" data-suf="%">0%</div><div class="sl2">Ops Efficiency</div></div>
+        <div><div class="sn" data-count="7">0</div><div class="sl2">GitHub Repos</div></div>
+      </div>
+    </div>
+    <div class="tg2 rev">
+      <div class="tc2"><div class="ti2">🎨</div><div class="tn2">Playfully Creative</div><div class="td2">Serious strategy packaged in a resonant way — ideas that convert AND make people feel something.</div></div>
+      <div class="tc2"><div class="ti2">📊</div><div class="tn2">Data Fluent</div><div class="td2">Python, SQL, SAS, Power BI. 6 industries of ML pipelines on GitHub — not just theory.</div></div>
+      <div class="tc2"><div class="ti2">🧠</div><div class="tn2">ML Practitioner</div><div class="td2">XGBoost, Random Forest, NLP, K-Means clustering across Banking, Healthcare, Retail, HR, Transport, Education.</div></div>
+      <div class="tc2"><div class="ti2">🐕</div><div class="tn2">Empathy-Driven</div><div class="td2">Built ThePawFounder on behavioral observation. Deep audience empathy from research, not assumption.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS -->
+<section class="charts-s" id="insights">
+  <div class="sl">Data Visualizations</div>
+  <div class="st">My impact, <em>visualized</em></div>
+  <div class="impr rev">
+    <div class="impc"><div class="impn" data-count="15" data-pre="$" data-suf="M">$0M</div><div class="impl">Campaign Budget</div></div>
+    <div class="impc"><div class="impn" data-count="87" data-suf="%">0%</div><div class="impl">Engagement Growth</div></div>
+    <div class="impc"><div class="impn" data-count="450" data-suf="%">0%</div><div class="impl">Ops Efficiency</div></div>
+    <div class="impc"><div class="impn" data-count="6">0</div><div class="impl">Industries Covered</div></div>
+  </div>
+  <div class="cg">
+    <div class="cc w2 rev"><div class="cclb">Cross-Role Impact</div><div class="ccti">Key Metrics by Role</div><div class="ccsu">Performance results across all positions</div><div class="chw tall"><canvas id="cImpact"></canvas></div></div>
+    <div class="cc rev"><div class="cclb">Skill Profile</div><div class="ccti">Marketing × AI Blend</div><div class="ccsu">Proficiency by discipline</div><div class="chw tall"><canvas id="cRadar"></canvas></div></div>
+    <div class="cc rev"><div class="cclb">Tech Stack</div><div class="ccti">Tool Depth</div><div class="ccsu">Hands-on experience level</div><div class="sbl" id="sbList"></div></div>
+    <div class="cc rev"><div class="cclb">Work Distribution</div><div class="ccti">By Discipline</div><div class="ccsu">Across all roles</div><div class="chw"><canvas id="cDonut"></canvas></div></div>
+    <div class="cc w2 rev"><div class="cclb">Career Trajectory</div><div class="ccti">Marketing + Technical Depth Over Time</div><div class="ccsu">Compound growth across dual expertise tracks</div><div class="chw tall"><canvas id="cLine"></canvas></div></div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="exps" id="experience">
+  <div class="sl">Career Arc</div>
+  <div class="st">Where I've <em>created impact</em></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:3rem">
+    <div class="tl rev">
+      <div class="ei"><div class="eh"><div class="er">Market Dev & Ops Analyst</div><div class="ed">Nov 2024–Dec 2025</div></div><div class="ec">Soonest Express · Fort Worth, TX</div><ul class="eb"><li>Automated TEMU 100K+ SKUs/week via Python — 95% accuracy</li><li>450% operational efficiency via trend analysis + automation</li><li>Power BI dashboards cut reporting from 4hrs → 20min/week</li></ul><div class="etg"><span class="et">Python</span><span class="et">Power BI</span><span class="et">Excel</span><span class="et">Forecasting</span></div></div>
+      <div class="ei"><div class="eh"><div class="er">Business Intelligence Analyst</div><div class="ed">Sept 2023–Nov 2024</div></div><div class="ec">Meta 2Labs · Lewes, DE</div><ul class="eb"><li>AI clustering → 40% campaign effectiveness, 35% engagement lift</li><li>NLP lead scoring → 50% pipeline expansion, 30% forecast accuracy</li><li>Tableau/Power BI dashboards for senior leadership</li></ul><div class="etg"><span class="et">NLP</span><span class="et">Clustering</span><span class="et">Tableau</span><span class="et">SAS</span></div></div>
+      <div class="ei"><div class="eh"><div class="er">Product Marketing Specialist</div><div class="ed">Sept–Dec 2022</div></div><div class="ec">Boston Beer Co. — Angry Orchard · Boston, MA</div><ul class="eb"><li>$15M integrated campaign → 50% cider category share recaptured</li><li>'Easy-Goer' strategy → 87% engagement, 140% brand awareness lift</li><li>35% Q4 user acquisition via Google & Meta optimization</li></ul><div class="etg"><span class="et">Brand Strategy</span><span class="et">Google Ads</span><span class="et">Meta Ads</span></div></div>
+      <div class="ei" style="padding-bottom:0"><div class="eh"><div class="er">Product Marketing Manager</div><div class="ed">Jun 2020–Aug 2021</div></div><div class="ec">Unitay · Johor, Malaysia</div><ul class="eb"><li>Identified $1.5M growth opportunity via PESTLE + Five Forces</li><li>SQL + Salesforce CRM + A/B testing → 15% user acquisition lift</li></ul><div class="etg"><span class="et">SQL</span><span class="et">Salesforce</span><span class="et">SAS/SPSS</span><span class="et">A/B Testing</span></div></div>
+    </div>
+    <div class="rev">
+      <div class="sl" style="margin-bottom:.45rem">Education</div>
+      <div class="st" style="font-size:1.3rem;margin-bottom:1.1rem">Built for <em>both worlds</em></div>
+      <div class="edur">
+        <div class="educ"><div class="edusc">New York University</div><div class="edudg">M.S. Integrated Marketing · Analytics</div><div class="edufo">Data-driven marketing, consumer behavior science, brand strategy at scale.</div></div>
+        <div class="educ"><div class="edusc">UT Austin</div><div class="edudg">PGP · AI & Machine Learning</div><div class="edufo">Applied ML — segmentation, NLP, forecasting, Python + industry tools.</div></div>
+      </div>
+      <div style="margin-top:1rem;padding:1.2rem;background:var(--card);border:1px solid var(--cb);border-radius:var(--R);transition:all .5s">
+        <div class="sl" style="margin-bottom:.5rem">Full Tech Stack</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.35rem">
+          <span class="et">Python</span><span class="et">SQL</span><span class="et">SAS</span><span class="et">SPSS</span><span class="et">Stata</span><span class="et">Qualtrics</span><span class="et">Power BI</span><span class="et">Tableau</span><span class="et">Excel Adv</span><span class="et">Salesforce</span><span class="et">Google Ads</span><span class="et">Meta Ads</span><span class="et">NLP/spaCy</span><span class="et">K-Means</span><span class="et">XGBoost</span><span class="et">Random Forest</span><span class="et">Adaboost</span><span class="et">GBM</span><span class="et">GridSearchCV</span><span class="et">A/B Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS — ALL 7 REAL REPOS -->
+<section id="projects">
+  <div class="sl">GitHub · 7 Repos · 6 Industries</div>
+  <div class="st">Real ML projects, <em>real data</em></div>
+  <div class="prjg">
+    <!-- FEATURED: Banking -->
+    <div class="pcard feat rev">
+      <div style="flex:1">
+        <div class="pt"><span class="ptg">⭐ Most Complete</span><span class="ptg">4 Projects</span><span class="ptg">XGBoost · RF · GBM</span></div>
+        <div class="pti">🏦 Banking & Insurance Industry</div>
+        <div class="pde">4 end-to-end ML projects: loan default prediction, credit card churn rate, credit card approval scoring, personal loan campaign targeting. Full pipeline from EDA → Feature Engineering → Hyperparameter tuning (GridSearchCV, RandomizedSearchCV).</div>
+        <div class="pfi">🔍 Key finding: High transaction counts + revolving balance spikes from Q1→Q4 = leading churn indicator. Renters + younger demographics = higher loan default probability.</div>
+        <div class="pmc"><canvas id="cBank"></canvas></div>
+        <a href="https://github.com/MichelleT-Portfolio/Banking-Insurance-Industry" target="_blank" class="plk">View 4 notebooks on GitHub →</a>
+      </div>
+      <div class="ptl"><div>🐍 Python</div><div>📊 XGBoost</div><div>🌲 Random Forest</div><div>🔄 Adaboost/GBM</div><div>🎯 GridSearchCV</div><div>📉 SMOTE</div></div>
+    </div>
+    <!-- Retail -->
+    <div class="pcard rev">
+      <div class="pt"><span class="ptg">Retail</span><span class="ptg">Consumer Goods</span><span class="ptg">K-Means</span></div>
+      <div class="pti">🛍️ Retail & Consumer Goods</div>
+      <div class="pde">Customer segmentation, purchase behavior analysis, demand forecasting. K-Means clustering on consumer datasets to identify high-value segments and optimize campaign targeting.</div>
+      <div class="pfi">🔍 Loyalty-based segmentation → 17.2% ROI uplift via targeted promotions</div>
+      <div class="pmc"><canvas id="cRetail"></canvas></div>
+      <a href="https://github.com/MichelleT-Portfolio/Retail_ConsumerGoods-Industries" target="_blank" class="plk">View on GitHub →</a>
+    </div>
+    <!-- Healthcare -->
+    <div class="pcard rev">
+      <div class="pt"><span class="ptg">Healthcare</span><span class="ptg">Classification</span><span class="ptg">Feature Engineering</span></div>
+      <div class="pti">🏥 Healthcare Industry</div>
+      <div class="pde">Patient outcome prediction and healthcare analytics. Classification models applied to medical datasets with focus on interpretability — understanding which clinical features drive outcomes.</div>
+      <div class="pfi">🔍 Feature engineering + model interpretability prioritized for clinical trust</div>
+      <div class="pmc"><canvas id="cHealth"></canvas></div>
+      <a href="https://github.com/MichelleT-Portfolio/Healthcare_Industry" target="_blank" class="plk">View on GitHub →</a>
+    </div>
+    <!-- HR -->
+    <div class="pcard rev">
+      <div class="pt"><span class="ptg">Human Resources</span><span class="ptg">Attrition</span><span class="ptg">Python</span></div>
+      <div class="pti">👥 Human Resource Industry</div>
+      <div class="pde">Employee attrition prediction and performance analytics. ML models identify churn risk drivers — translates directly to retention strategy and workforce optimization planning.</div>
+      <div class="pfi">🔍 Overtime + job satisfaction + income gap = top 3 attrition drivers</div>
+      <a href="https://github.com/MichelleT-Portfolio/Human-Resource_Industry" target="_blank" class="plk">View on GitHub →</a>
+    </div>
+    <!-- Transport -->
+    <div class="pcard rev">
+      <div class="pt"><span class="ptg">Transportation</span><span class="ptg">CX Analytics</span><span class="ptg">NPS Prediction</span></div>
+      <div class="pti">🚌 Transportation & Customer Experience</div>
+      <div class="pde">Customer satisfaction modeling and operational analytics. NPS prediction, service quality driver identification, demand pattern analysis to optimize operations and CX strategy.</div>
+      <div class="pfi">🔍 On-time performance + staff quality = highest NPS impact factors</div>
+      <a href="https://github.com/MichelleT-Portfolio/Transportation_CustomerX_Industries" target="_blank" class="plk">View on GitHub →</a>
+    </div>
+    <!-- Education -->
+    <div class="pcard rev">
+      <div class="pt"><span class="ptg">Education</span><span class="ptg">Performance Prediction</span><span class="ptg">Regression</span></div>
+      <div class="pti">🎓 Education Industry</div>
+      <div class="pde">Student performance prediction and engagement analytics. Classification + regression models applied to educational datasets — identifying which interventions move the needle on outcomes.</div>
+      <div class="pfi">🔍 Study hours + parental involvement = strongest performance predictors</div>
+      <a href="https://github.com/MichelleT-Portfolio/Education_Industry" target="_blank" class="plk">View on GitHub →</a>
+    </div>
+  </div>
+
+  <!-- Industry index pills -->
+  <div style="margin-top:1rem;padding:1.4rem;background:var(--card);border:1px solid var(--cb);border-radius:var(--R);transition:all .5s">
+    <div class="sl" style="margin-bottom:.6rem">Browse by industry</div>
+    <div class="ind-grid">
+      <a href="https://github.com/MichelleT-Portfolio/Banking-Insurance-Industry" target="_blank" class="ind-pill"><span class="ind-icon">🏦</span><span>Banking & Insurance<br><span style="font-size:.56rem;opacity:.5">4 projects · XGBoost · Churn · Loans</span></span></a>
+      <a href="https://github.com/MichelleT-Portfolio/Retail_ConsumerGoods-Industries" target="_blank" class="ind-pill"><span class="ind-icon">🛍️</span><span>Retail & Consumer Goods<br><span style="font-size:.56rem;opacity:.5">Segmentation · Demand · K-Means</span></span></a>
+      <a href="https://github.com/MichelleT-Portfolio/Healthcare_Industry" target="_blank" class="ind-pill"><span class="ind-icon">🏥</span><span>Healthcare<br><span style="font-size:.56rem;opacity:.5">Patient outcomes · Classification</span></span></a>
+      <a href="https://github.com/MichelleT-Portfolio/Human-Resource_Industry" target="_blank" class="ind-pill"><span class="ind-icon">👥</span><span>Human Resources<br><span style="font-size:.56rem;opacity:.5">Attrition · Performance · Python</span></span></a>
+      <a href="https://github.com/MichelleT-Portfolio/Transportation_CustomerX_Industries" target="_blank" class="ind-pill"><span class="ind-icon">🚌</span><span>Transportation & CX<br><span style="font-size:.56rem;opacity:.5">NPS · Satisfaction · Operations</span></span></a>
+      <a href="https://github.com/MichelleT-Portfolio/Education_Industry" target="_blank" class="ind-pill"><span class="ind-icon">🎓</span><span>Education<br><span style="font-size:.56rem;opacity:.5">Performance · Engagement · Regression</span></span></a>
+    </div>
+  </div>
+
+  <div class="ghbox rev">
+    <div>
+      <div class="ghti">github.com/MichelleT-Portfolio</div>
+      <div class="ghsu">7 repos · 6 industries · Python notebooks with full methodology, EDA, model evaluation and business interpretation. From raw data to strategic recommendation.</div>
+      <div class="ghst">
+        <div><div class="ghsn">7</div><div class="ghsl">Repos</div></div>
+        <div><div class="ghsn">6</div><div class="ghsl">Industries</div></div>
+        <div><div class="ghsn">10+</div><div class="ghsl">ML Models</div></div>
+        <div><div class="ghsn">2</div><div class="ghsl">Degrees</div></div>
+      </div>
+      <div class="repo-pills">
+        <a href="https://github.com/MichelleT-Portfolio/Banking-Insurance-Industry" target="_blank" class="rp">🏦 Banking</a>
+        <a href="https://github.com/MichelleT-Portfolio/Retail_ConsumerGoods-Industries" target="_blank" class="rp">🛍️ Retail</a>
+        <a href="https://github.com/MichelleT-Portfolio/Healthcare_Industry" target="_blank" class="rp">🏥 Healthcare</a>
+        <a href="https://github.com/MichelleT-Portfolio/Human-Resource_Industry" target="_blank" class="rp">👥 HR</a>
+        <a href="https://github.com/MichelleT-Portfolio/Transportation_CustomerX_Industries" target="_blank" class="rp">🚌 Transport</a>
+        <a href="https://github.com/MichelleT-Portfolio/Education_Industry" target="_blank" class="rp">🎓 Education</a>
+        <a href="https://github.com/MichelleT-Portfolio" target="_blank" class="rp">🔎 All Repos</a>
+      </div>
+    </div>
+    <a href="https://github.com/MichelleT-Portfolio" target="_blank" class="ghbtn">View GitHub Profile →</a>
+  </div>
+</section>
+
+<!-- PAWFOUNDER CAROUSEL -->
+<section class="pawsec" id="paw">
+  <div class="sl">Creative Venture</div>
+  <div class="st">🐾 <em>ThePawFounder</em></div>
+  <div class="pl">
+    <div class="pc rev">
+      <p>ThePawFounder wasn't just a brand — it was a social experiment in empathy-driven marketing. Observe dogs, classify their personalities as a behavioral dataset, create content that resonates so deeply it forges genuine bonds between dog and human.</p>
+      <p>Content pillars built around 4 dog archetypes: the anxious rescue, the chaos gremlin, the regal elder, the bond-ready companion — each matched to the emotional landscape of their owners. Every post was a behavioral study dressed as entertainment.</p>
+      <p>Long-term vision: physical products that strengthen human-dog rituals. A category nobody has fully cracked yet — waiting for someone who speaks both the data and the heart. 🐾</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.3rem">
+        <a href="https://www.instagram.com/thepawfounder/" target="_blank" class="btn btnp" style="display:inline-flex;cursor:none">Visit @thepawfounder →</a>
+        <a href="#lead" class="btn btng" style="display:inline-flex;cursor:none">Collab on PawFounder</a>
+      </div>
+    </div>
+    <div class="rev">
+      <div><div class="cwrap"><div class="ctrack" id="pawTrack">
+        <div class="csl"><div class="ppimg" style="background:linear-gradient(135deg,#F5ECD6,#E8C96B)">🐕<div class="ppov"><span class="ppcap">"Every dog has a story. Every owner has a feeling."</span></div></div><div class="ppbd"><div class="pptg">🐾 Brand Philosophy</div><div class="ppti">The Chaos Gremlin</div><div class="ppde">For the dog who steals socks at 2am — content that validates the chaos and sells the joy of it.</div></div></div>
+        <div class="csl"><div class="ppimg" style="background:linear-gradient(135deg,#E8D5F0,#C3A6D4)">🐩<div class="ppov"><span class="ppcap">"11 years old, still judging everyone's choices."</span></div></div><div class="ppbd"><div class="pptg">🐾 Dog Archetype</div><div class="ppti">The Regal Elder</div><div class="ppde">Dignified, opinionated, slightly dramatic. Content for mature dogs and the humans who revere them.</div></div></div>
+        <div class="csl"><div class="ppimg" style="background:linear-gradient(135deg,#D4ECD6,#7BAF8E)">🐶<div class="ppov"><span class="ppcap">"The anxious rescue, learning the world is okay."</span></div></div><div class="ppbd"><div class="pptg">🐾 Emotional Narrative</div><div class="ppti">The Anxious Rescue</div><div class="ppde">For dogs and owners on a healing journey — the most-shared content format we built.</div></div></div>
+        <div class="csl"><div class="ppimg" style="background:linear-gradient(135deg,#FCE8D4,#E8602C)">🦮<div class="ppov"><span class="ppcap">"Rituals that bond. Love needs a physical form."</span></div></div><div class="ppbd"><div class="pptg">🐾 Product Vision</div><div class="ppti">The Bond Products</div><div class="ppde">Scent, texture, routine — products designed to deepen the human-dog ritual every single day.</div></div></div>
+      </div></div>
+      <div class="cdots" id="pawDots"></div>
+      <div class="cnav"><button class="cnbtn" id="pawPrev">← Prev</button><button class="cnbtn" id="pawNext">Next →</button></div>
+      <p style="font-size:.58rem;opacity:.4;text-align:center;margin-top:.55rem;line-height:1.5">📸 To show your actual Instagram posts: upload screenshots → I'll embed them. Or connect via n8n Instagram Basic Display API workflow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section class="gamesec" id="quiz">
+  <div class="sl">Interactive</div>
+  <div class="st">Find your <em>collab fit</em></div>
+  <div class="qw">
+    <p class="qi">4 quick questions. Discover how we might build something impactful together. No wrong answers — only interesting ones. 🎲</p>
+    <div class="qdots"><div class="qdot" id="qd0"></div><div class="qdot" id="qd1"></div><div class="qdot" id="qd2"></div><div class="qdot" id="qd3"></div></div>
+    <div id="qBody"><div class="qq" id="qQ"></div><div class="qopts" id="qOpts"></div></div>
+    <div class="qres" id="qRes">
+      <div style="font-size:2.2rem;margin-bottom:.6rem" id="rE"></div>
+      <div style="font-family:var(--D);font-size:1.3rem;font-weight:800;margin-bottom:.38rem" id="rT"></div>
+      <div style="font-size:.72rem;opacity:.58;line-height:1.7;margin-bottom:1.2rem" id="rD"></div>
+      <a href="#lead" class="btn btnp" style="display:inline-flex;cursor:none;margin-top:.5rem">Let's make it happen →</a><br>
+      <button style="background:none;border:none;color:rgba(255,255,255,.25);font-family:var(--M);font-size:.58rem;cursor:none;letter-spacing:.1em;text-transform:uppercase;margin-top:.8rem" onclick="restartQ()">↺ Play again</button>
+    </div>
+  </div>
+</section>
+
+<!-- LEAD CAPTURE -->
+<section class="leadsec" id="lead">
+  <div class="sl">Get in Touch</div>
+  <div class="st">Tell me about your <em>project</em></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+    <div class="lform rev">
+      <h3 style="font-family:var(--D);font-size:1rem;font-weight:700;margin-bottom:1rem">Smart collab brief</h3>
+      <div class="lfg">
+        <div><div class="lflbl">First name</div><input class="lfinp" type="text" placeholder="Jamie"></div>
+        <div><div class="lflbl">Last name</div><input class="lfinp" type="text" placeholder="Reyes"></div>
+      </div>
+      <div class="lfr"><div class="lflbl">Email</div><input class="lfinp" type="email" placeholder="jamie@brand.co"></div>
+      <div class="lfr"><div class="lflbl">Brand / company</div><input class="lfinp" type="text" placeholder="Pawsome Co."></div>
+      <div class="lfg">
+        <div><div class="lflbl">Industry</div><select class="lfinp"><option>Pet & Animals</option><option>D2C / E-commerce</option><option>SaaS / Tech</option><option>Health & Wellness</option><option>Consumer Goods</option><option>Banking / Finance</option><option>Healthcare</option><option>Media / Creator</option><option>Other</option></select></div>
+        <div><div class="lflbl">Company size</div><select class="lfinp"><option>Solo / 1</option><option>2–10</option><option>11–50</option><option>51–200</option><option>200+</option></select></div>
+      </div>
+      <div class="lfg">
+        <div><div class="lflbl">Budget range</div><select class="lfinp"><option>Under $5K</option><option>$5K–$15K</option><option>$15K–$50K</option><option>$50K–$100K</option><option>$100K+</option></select></div>
+        <div><div class="lflbl">Timeline</div><select class="lfinp"><option>Immediate</option><option>1–3 months</option><option>3–6 months</option><option>6+ months</option></select></div>
+      </div>
+      <div class="lfr"><div class="lflbl">How you found me</div><select class="lfinp"><option>LinkedIn</option><option>Instagram @thepawfounder</option><option>GitHub</option><option>Referral</option><option>Google</option><option>QR code</option><option>Event / conference</option></select></div>
+      <div class="lfr"><div class="lflbl">Collab type (from quiz)</div><select class="lfinp"><option>AI Product collab</option><option>Brand Builder collab</option><option>Data Scientist collab</option><option>Strategic Growth collab</option></select></div>
+      <div class="lfr"><div class="lflbl">Tell me about your project</div><textarea class="lfinp" rows="3" placeholder="What are you building? What problem needs solving?"></textarea></div>
+      <div class="lfr"><div class="lflbl">Preferred contact</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+          <label style="font-size:.65rem;display:flex;align-items:center;gap:4px;cursor:none"><input type="checkbox" style="width:auto"> Email</label>
+          <label style="font-size:.65rem;display:flex;align-items:center;gap:4px;cursor:none"><input type="checkbox" style="width:auto"> LinkedIn</label>
+          <label style="font-size:.65rem;display:flex;align-items:center;gap:4px;cursor:none"><input type="checkbox" style="width:auto"> Video call</label>
+          <label style="font-size:.65rem;display:flex;align-items:center;gap:4px;cursor:none"><input type="checkbox" style="width:auto"> WhatsApp</label>
+        </div>
+      </div>
+      <button class="btn btnp" onclick="submitLead()" style="margin-top:.65rem;cursor:none">📤 Send collab brief</button>
+      <div class="lconf" id="lconf">✅ Received! I'll reach out within 24 hours. Your lead brief has been saved and scored. 🐾</div>
+    </div>
+    <div class="rev">
+      <div style="padding:1.4rem;background:var(--card);border:1px solid var(--cb);border-radius:var(--R);margin-bottom:1rem;transition:all .5s">
+        <div class="sl" style="margin-bottom:.6rem">What your info powers</div>
+        <div style="display:flex;flex-direction:column;gap:.45rem;font-size:.7rem">
+          <div style="padding:.45rem .65rem;background:var(--bg2);border-radius:8px">📊 <strong>Auto-segmentation</strong> — industry + budget → K-Means cluster assignment</div>
+          <div style="padding:.45rem .65rem;background:var(--bg2);border-radius:8px">💎 <strong>CLV prediction</strong> — budget + timeline → predicted lifetime value at intake</div>
+          <div style="padding:.45rem .65rem;background:var(--bg2);border-radius:8px">🎯 <strong>Lead scoring</strong> — 8-signal model → 0–100 priority score</div>
+          <div style="padding:.45rem .65rem;background:var(--bg2);border-radius:8px">🗺️ <strong>Attribution tracking</strong> — source → which channel drives highest-value leads</div>
+          <div style="padding:.45rem .65rem;background:var(--bg2);border-radius:8px">⚠️ <strong>Churn timer</strong> — starts on submit; re-engage alert at day 14 if cold</div>
+        </div>
+      </div>
+      <!-- CTA options -->
+      <div class="ctaopts" style="display:grid;grid-template-columns:1fr;gap:.65rem">
+        <a href="https://github.com/MichelleT-Portfolio" target="_blank" class="cto" style="text-align:left;display:flex;align-items:center;gap:.85rem"><span class="ctoic" style="font-size:1.5rem">🤖</span><div><div class="ctoti">Explore the ML Work</div><div class="ctode">7 repos · 6 industries on GitHub</div></div></a>
+        <a href="https://www.instagram.com/thepawfounder/" target="_blank" class="cto" style="text-align:left;display:flex;align-items:center;gap:.85rem"><span class="ctoic" style="font-size:1.5rem">🐾</span><div><div class="ctoti">See ThePawFounder</div><div class="ctode">Brand in action on Instagram</div></div></a>
+        <a href="mailto:michelletzengcontact@gmail.com" class="cto" style="text-align:left;display:flex;align-items:center;gap:.85rem"><span class="ctoic" style="font-size:1.5rem">✉️</span><div><div class="ctoti">Direct Email</div><div class="ctode">michelletzengcontact@gmail.com</div></div></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- COLLAB -->
+<section class="colsec" id="collab">
+  <div class="sl">Let's Work Together</div>
+  <div class="st" style="margin-bottom:.9rem">Got a <em>vision?</em></div>
+  <p class="cold">Whether you're building an AI product that needs a human story, a brand that needs a data backbone, or a startup that needs someone fluent in both — let's connect. Especially if dogs are involved.</p>
+  <div class="clinks">
+    <a href="https://github.com/MichelleT-Portfolio" target="_blank" class="cl gh">💻 GitHub (7 repos)</a>
+    <a href="https://www.instagram.com/thepawfounder/" target="_blank" class="cl ig">🐾 @thepawfounder</a>
+    <a href="http://www.linkedin.com/in/michelle-tzeng-336a441a6" target="_blank" class="cl em">LinkedIn</a>
+    <a href="mailto:michelletzengcontact@gmail.com" class="cl em">✉ Email</a>
+  </div>
+  <div style="margin-top:1.4rem">
+    <div class="vc rev"><span style="opacity:.48">Portfolio visitors</span><span class="vcn" id="vc">247</span><span style="opacity:.48">and counting</span></div>
+  </div>
+</section>
+
+<section class="qrsec" id="qr" style="background:var(--bg2);padding:3rem 2.5rem;text-align:center;transition:background .8s">
+  <div class="sl">Scan &amp; Connect</div>
+  <div class="st" style="margin-bottom:1.5rem">Your portfolio, <em>one scan away</em></div>
+  <div style="display:flex;gap:2.5rem;align-items:center;justify-content:center;flex-wrap:wrap">
+    <div style="background:var(--card);border:1px solid var(--cb);border-radius:var(--R);padding:1.4rem;text-align:center;transition:all .5s">
+      <div id="qrCode"></div>
+      <div style="font-size:.6rem;letter-spacing:.13em;text-transform:uppercase;opacity:.42;margin-top:.75rem">Scan to visit portfolio</div>
+      <div style="font-size:.62rem;color:var(--acc);margin-top:.28rem">luxury-khapse-b68bbe.netlify.app</div>
+    </div>
+    <div style="max-width:320px;text-align:left">
+      <div style="font-family:var(--D);font-size:1.1rem;font-weight:700;margin-bottom:.65rem;transition:font-family .5s">Share this portfolio</div>
+      <p style="font-size:.74rem;line-height:1.82;opacity:.62;margin-bottom:1rem">Scan the QR code to open the live portfolio on any device. Save it for business cards, LinkedIn banners, or email signatures.</p>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <a href="https://luxury-khapse-b68bbe.netlify.app" target="_blank" class="btn btnp" style="display:inline-flex;cursor:none">Open Live Site →</a>
+        <a href="https://www.linkedin.com/in/michelle-tzeng-336a441a6" target="_blank" class="btn btng" style="display:inline-flex;cursor:none">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Michelle T. World — Marketing × AI × Soul — 7 GitHub repos · 6 industries · Built with data + dog energy 🐾</footer>
+
+<script>
+/* ── Cursor ── */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+document.addEventListener('mousemove',e=>{
+  cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  setTimeout(()=>{curR.style.left=e.clientX+'px';curR.style.top=e.clientY+'px'},55);
+});
+document.querySelectorAll('a,button,input,select,textarea,.tsw,.cto').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='20px';cur.style.height='20px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='12px';cur.style.height='12px'});
+});
+
+/* ── Theme toggle ── */
+const html=document.documentElement,sw=document.getElementById('sw'),rpl=document.getElementById('rpl');
+let isTech=false,charts={};
+sw.addEventListener('click',()=>{
+  const rect=sw.getBoundingClientRect(),cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+  isTech=!isTech;
+  const maxD=Math.hypot(window.innerWidth,window.innerHeight)*2.2;
+  rpl.style.left=cx+'px';rpl.style.top=cy+'px';rpl.style.width='0';rpl.style.height='0';
+  rpl.style.background=isTech?'#080C12':'#FDF4E7';rpl.style.opacity='1';rpl.classList.remove('go');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{rpl.classList.add('go');rpl.style.width=maxD+'px';rpl.style.height=maxD+'px';}));
+  setTimeout(()=>{
+    html.setAttribute('data-theme',isTech?'tech':'creative');
+    document.getElementById('navLogo').textContent=isTech?'> michelle_t_world':'Michelle T. World';
+    rebuildCharts();
+  },380);
+  setTimeout(()=>{rpl.style.opacity='0';setTimeout(()=>{rpl.style.width='0';rpl.style.height='0';rpl.classList.remove('go')},400)},820);
+});
+
+/* ── Scroll reveal ── */
+const ro=new IntersectionObserver(entries=>entries.forEach((e,i)=>{
+  if(e.isIntersecting)setTimeout(()=>e.target.classList.add('in'),i*55);
+}),{threshold:.07});
+document.querySelectorAll('.rev').forEach(el=>ro.observe(el));
+
+/* ── Counter ── */
+function animCount(el){
+  const target=parseInt(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'';
+  let v=0;const t=setInterval(()=>{v+=target/60;if(v>=target){v=target;clearInterval(t);}el.textContent=pre+Math.round(v)+suf;},25);
+}
+const co=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){animCount(e.target);co.unobserve(e.target);}
+}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
+
+/* ── Mini chart bars ── */
+const mc=document.getElementById('mc');
+for(let i=0;i<7;i++){const b=document.createElement('div');b.className='mcb';b.style.height=(Math.random()*34+10)+'px';mc.appendChild(b);}
+setInterval(()=>mc.querySelectorAll('.mcb').forEach(b=>b.style.height=(Math.random()*34+10)+'px'),1200);
+
+/* ── Skill bars ── */
+const skills=[{n:'Brand Strategy',p:92},{n:'Python',p:88},{n:'Power BI/Tableau',p:85},{n:'SQL',p:82},{n:'SAS/SPSS',p:78},{n:'NLP/ML',p:76},{n:'A/B Testing',p:86},{n:'Excel Adv',p:90}];
+const sb=document.getElementById('sbList');
+skills.forEach(s=>sb.innerHTML+=`<div class="sbi"><div class="sbn">${s.n}</div><div class="sbtr"><div class="sbfi" data-pct="${s.p}" style="width:0%"></div></div><div class="sbpc">${s.p}%</div></div>`);
+const bro=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){e.currentTarget.querySelectorAll('.sbfi').forEach((b,i)=>setTimeout(()=>b.style.width=b.dataset.pct+'%',i*75));bro.unobserve(e.currentTarget);}
+}),{threshold:.3});
+bro.observe(sb);
+
+/* ── Charts ── */
+function getC(){
+  const t=html.getAttribute('data-theme');
+  return t==='tech'
+    ?{a:'#00D4FF',a2:'#7B5CF5',a3:'#00FF9D',tx:'rgba(232,240,255,.5)',gr:'rgba(0,212,255,.09)'}
+    :{a:'#E8602C',a2:'#F5A623',a3:'#7BAF8E',tx:'rgba(28,18,10,.42)',gr:'rgba(28,18,10,.06)'};
+}
+function dstr(id){if(charts[id]){try{charts[id].destroy()}catch(e){}delete charts[id];}}
+function rebuildCharts(){Object.keys(charts).forEach(id=>dstr(id));setTimeout(buildCharts,55);}
+
+function buildCharts(){
+  const c=getC();
+  const cImpact=document.getElementById('cImpact');
+  if(cImpact)charts.impact=new Chart(cImpact,{type:'bar',data:{labels:['Engagement%','Brand Aware%','Campaign Target%','Forecast Acc%','Pipeline%','Ops Efficiency%'],datasets:[{data:[87,140,40,30,50,450],backgroundColor:[c.a,c.a2,c.a3,c.a,c.a2,c.a3],borderRadius:5,borderSkipped:false}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{color:c.gr},ticks:{color:c.tx,font:{size:9}}},y:{grid:{color:c.gr},ticks:{color:c.tx,callback:v=>v+'%'}}}}});
+  const cRadar=document.getElementById('cRadar');
+  if(cRadar)charts.radar=new Chart(cRadar,{type:'radar',data:{labels:['Mktg Strategy','Data Analytics','ML/AI','Brand Build','NLP','Growth Ops'],datasets:[{data:[92,85,78,90,75,82],fill:true,backgroundColor:c.a+'33',borderColor:c.a,pointBackgroundColor:c.a2,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{grid:{color:c.gr},pointLabels:{color:c.tx,font:{size:10}},ticks:{display:false},angleLines:{color:c.gr}}}}});
+  const cDonut=document.getElementById('cDonut');
+  if(cDonut)charts.donut=new Chart(cDonut,{type:'doughnut',data:{labels:['Marketing','Data Science','Brand','ML/AI','Operations'],datasets:[{data:[28,25,20,17,10],backgroundColor:[c.a,c.a2,c.a3,'#FF8FAB','#5B9BD5'],borderWidth:0,spacing:3}]},options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{color:c.tx,font:{size:9},padding:7,boxWidth:9}}}}});
+  const cLine=document.getElementById('cLine');
+  if(cLine)charts.line=new Chart(cLine,{type:'line',data:{labels:['2020 (MY)','2022 (Boston)','2023 (DE)','2024 (TX)','2025'],datasets:[{label:'Marketing Impact',data:[20,87,40,50,95],borderColor:c.a,backgroundColor:c.a+'18',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:c.a},{label:'Technical Depth',data:[15,35,75,85,92],borderColor:c.a2,backgroundColor:c.a2+'18',fill:true,tension:.4,pointRadius:5,pointBackgroundColor:c.a2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:c.tx,font:{size:10},padding:10,boxWidth:10}}},scales:{x:{grid:{color:c.gr},ticks:{color:c.tx}},y:{grid:{color:c.gr},ticks:{color:c.tx,callback:v=>v+'%'}}}}});
+  // Banking project chart (loan default by age group)
+  const cBank=document.getElementById('cBank');
+  if(cBank)charts.bank=new Chart(cBank,{type:'bar',data:{labels:['Loan Default','CC Churn','Loan Target','CC Approval'],datasets:[{label:'Model Accuracy %',data:[89,87,92,85],backgroundColor:[c.a,c.a2,c.a3,c.a2],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:x=>x.raw+'% accuracy'}}},scales:{x:{grid:{color:c.gr},ticks:{color:c.tx,callback:v=>v+'%'}},y:{grid:{display:false},ticks:{color:c.tx,font:{size:9}}}}}});
+  // Retail chart
+  const cRetail=document.getElementById('cRetail');
+  if(cRetail)charts.retail=new Chart(cRetail,{type:'doughnut',data:{labels:['Loyal High-Value','Deal Seekers','Explorers','At-Risk'],datasets:[{data:[22,34,26,18],backgroundColor:[c.a,c.a2,c.a3,'#FF8FAB'],borderWidth:0,spacing:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'right',labels:{color:c.tx,font:{size:9},padding:6,boxWidth:8}}}}});
+  // Healthcare chart
+  const cHealth=document.getElementById('cHealth');
+  if(cHealth)charts.health=new Chart(cHealth,{type:'bar',data:{labels:['Age','BMI','Glucose','BP','Smoking'],datasets:[{label:'Feature Importance',data:[0.24,0.19,0.32,0.14,0.11],backgroundColor:[c.a,c.a2,c.a3,c.a,c.a2],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false},ticks:{color:c.tx,font:{size:9}}},y:{grid:{color:c.gr},ticks:{color:c.tx}}}}});
+}
+setTimeout(buildCharts,500);
+
+/* ── Paw carousel ── */
+let pi=0;
+const slides=document.querySelectorAll('.csl').length;
+const dotsEl=document.getElementById('pawDots');
+for(let i=0;i<slides;i++){const d=document.createElement('div');d.className='cdot'+(i===0?' on':'');d.onclick=()=>goSlide(i);dotsEl.appendChild(d);}
+function goSlide(n){pi=(n+slides)%slides;document.getElementById('pawTrack').style.transform=`translateX(-${pi*100}%)`;document.querySelectorAll('.cdot').forEach((d,i)=>d.classList.toggle('on',i===pi));}
+document.getElementById('pawNext').onclick=()=>goSlide(pi+1);
+document.getElementById('pawPrev').onclick=()=>goSlide(pi-1);
+let pawTimer=setInterval(()=>goSlide(pi+1),4200);
+document.querySelector('.cwrap').addEventListener('mouseenter',()=>clearInterval(pawTimer));
+document.querySelector('.cwrap').addEventListener('mouseleave',()=>{pawTimer=setInterval(()=>goSlide(pi+1),4200);});
+
+/* ── Visit counter ── */
+let vis=247+Math.floor(Math.random()*12);
+const vcEl=document.getElementById('vc');
+setInterval(()=>{if(Math.random()<.14){vis++;vcEl.textContent=vis;vcEl.classList.add('pop');setTimeout(()=>vcEl.classList.remove('pop'),350);}},4000);
+
+/* ── QR Code ── */
+function buildQR(url){
+  const el=document.getElementById('qrCode');
+  el.innerHTML='';
+  if(!url||url.trim()===''){
+    el.innerHTML='<div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(28,18,10,.15);border-radius:8px;font-size:.62rem;text-align:center;padding:1rem;opacity:.5;color:var(--ink)">Paste your live URL<br>below and click<br>Generate QR</div>';
+    document.getElementById('qrUrlLabel').textContent='Enter your URL below';
+    return;
+  }
+  try{
+    new QRCode(el,{text:url,width:200,height:200,colorDark:'#1C120A',colorLight:'#FDF4E7',correctLevel:QRCode.CorrectLevel.H});
+    document.getElementById('qrUrlLabel').textContent=url.replace('https://','').replace('http://','');
+  }catch(e){
+    el.innerHTML='<div style="width:200px;height:200px;display:flex;align-items:center;justify-content:center;border:2px dashed rgba(28,18,10,.15);border-radius:8px;font-size:.62rem;text-align:center;padding:1rem;opacity:.5">QR loading...<br>try clicking Generate QR</div>';
+  }
+}
+function updateQR(){const url=document.getElementById('qrInput').value.trim();buildQR(url);}
+window.addEventListener('load',()=>{setTimeout(()=>buildQR('https://luxury-khapse-b68bbe.netlify.app'),300);});
+
+/* ── Lead submit ── */
+function submitLead(){
+  document.getElementById('lconf').style.display='block';
+  setTimeout(()=>document.getElementById('lconf').style.display='none',5000);
+}
+
+/* ── Quiz ── */
+const Qs=[
+  {q:"Your team has strong product but bad growth. First move?",opts:[{t:"📊 Dig into user data — find the drop-off",s:'data'},{t:"💬 Talk to customers — I want their words",s:'brand'},{t:"🤖 Build a churn prediction model first",s:'ml'},{t:"✨ The brand story isn't connecting — reframe it",s:'strategy'}]},
+  {q:"Pick the project you'd most want to own:",opts:[{t:"🐾 A D2C pet brand building a cult following",s:'brand'},{t:"🧠 An AI tool personalising content at scale",s:'ml'},{t:"📈 A growth experiment programme for SaaS",s:'data'},{t:"🌍 A brand repositioning for global expansion",s:'strategy'}]},
+  {q:"A 500K-row dataset lands on your desk. You…",opts:[{t:"🔍 Start exploring — I love a data mystery",s:'data'},{t:"🤖 Think: what model can I build with this?",s:'ml'},{t:"📖 Look for human stories inside the numbers",s:'brand'},{t:"🎯 Find the one metric that actually matters",s:'strategy'}]},
+  {q:"What does a great collaboration look like?",opts:[{t:"💡 Wild ideas stress-tested with real data",s:'data'},{t:"🚀 We ship something nobody else thought to build",s:'ml'},{t:"❤️ The end user genuinely feels something",s:'brand'},{t:"🏆 We outmanoeuvre the market with clear positioning",s:'strategy'}]}
+];
+const Rs={
+  data:{e:'📊',t:'Data × Creativity Collab',d:"You think in metrics AND meaning. Together we could build analytics frameworks that actually inspire action — dashboards marketers want to open, insights that move campaigns."},
+  ml:{e:'🤖',t:'AI Product Collab',d:"You're building intelligent systems. I bring the marketing brain that turns ML output into a product story — features, positioning, and the human layer on top of the algorithm."},
+  brand:{e:'🐾',t:'Brand × Audience Collab',d:"You care about resonance. Let's build brand systems grounded in behavioral research — deep empathy, sharp identity, content that bonds. Like ThePawFounder, for your audience."},
+  strategy:{e:'🎯',t:'Strategic Growth Collab',d:"You think in competitive landscapes and long games. I can be your data-smart creative strategist — mapping the market, building the story, and running experiments to prove it works."}
+};
+let qi=0,sc={data:0,ml:0,brand:0,strategy:0};
+function renderQ(){
+  const q=Qs[qi];document.getElementById('qQ').textContent=q.q;
+  const c=document.getElementById('qOpts');c.innerHTML='';
+  q.opts.forEach(o=>{const b=document.createElement('button');b.className='qo';b.textContent=o.t;b.onclick=()=>pick(b,o.s);c.appendChild(b);});
+  [0,1,2,3].forEach(i=>document.getElementById('qd'+i).classList.toggle('done',i<qi));
+}
+function pick(btn,s){document.querySelectorAll('.qo').forEach(b=>b.disabled=true);btn.classList.add('sel');sc[s]++;setTimeout(()=>{qi++;qi<Qs.length?renderQ():showRes();},520);}
+function showRes(){
+  document.getElementById('qBody').style.display='none';
+  const top=Object.keys(sc).sort((a,b)=>sc[b]-sc[a])[0],r=Rs[top];
+  document.getElementById('rE').textContent=r.e;document.getElementById('rT').textContent=r.t;document.getElementById('rD').textContent=r.d;
+  document.getElementById('qRes').style.display='block';[0,1,2,3].forEach(i=>document.getElementById('qd'+i).classList.add('done'));
+}
+function restartQ(){qi=0;sc={data:0,ml:0,brand:0,strategy:0};document.getElementById('qBody').style.display='block';document.getElementById('qRes').style.display='none';renderQ();}
+renderQ();
+</script>
+</body>
+</html>
